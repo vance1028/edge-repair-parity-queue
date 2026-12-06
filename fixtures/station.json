@@ -1,0 +1,207 @@
+{
+  "parameters": {
+    "capture": {
+      "newPages": 4,
+      "minFree": 4,
+      "startBy": 67
+    },
+    "window": {
+      "begin": 30,
+      "end": 54,
+      "readSlots": 3
+    },
+    "old": {
+      "remainingBytes": [
+        0,
+        4,
+        4
+      ],
+      "recoverRequires": 2
+    },
+    "format": {
+      "pageBytes": 8,
+      "groupSize": 3
+    },
+    "live": {
+      "free": 1,
+      "independentSaveWouldFree": 3,
+      "recoverWouldFree": 1
+    },
+    "continuity": {
+      "caseNumber": "r51",
+      "nextRequestAt": 50,
+      "cutoff": 67,
+      "independentRecords": [
+        "i31",
+        "i32",
+        "i33"
+      ],
+      "independentSlots": [
+        11,
+        12,
+        13
+      ],
+      "parityPages": [
+        20,
+        21
+      ],
+      "remainingDriveSpace": [
+        24
+      ]
+    }
+  },
+  "devices": [
+    [
+      "normal",
+      "line",
+      7
+    ],
+    [
+      "parity",
+      "binary",
+      14
+    ],
+    [
+      "control",
+      "udp",
+      3
+    ],
+    [
+      "reader",
+      "binary",
+      9
+    ]
+  ],
+  "events": [
+    [
+      2,
+      "normal",
+      "sector",
+      {
+        "box": "s",
+        "boot": 7,
+        "slot": 7,
+        "group": "g1",
+        "position": 0,
+        "length": 2,
+        "data": "AQI=",
+        "digest": "fixture-p0"
+      }
+    ],
+    [
+      4,
+      "parity",
+      "xor",
+      {
+        "group": "g1",
+        "members": [
+          0,
+          1
+        ],
+        "xor": "AgM=",
+        "lengths": [
+          2,
+          2
+        ]
+      }
+    ],
+    [
+      7,
+      "control",
+      "erase",
+      {
+        "sector": 9,
+        "box": "s",
+        "request": "d67",
+        "step": "accepted",
+        "observed": false
+      }
+    ],
+    [
+      11,
+      "normal",
+      "sector",
+      {
+        "box": "s",
+        "boot": 7,
+        "slot": 8,
+        "group": "g1",
+        "position": 1,
+        "length": 2,
+        "data": null,
+        "digest": "old-p1"
+      }
+    ],
+    [
+      16,
+      "reader",
+      "capture",
+      {
+        "customer": "night",
+        "job": "n98",
+        "requestedPages": 4,
+        "startBy": 67,
+        "stage": "requested"
+      }
+    ],
+    [
+      19,
+      "reader",
+      "archive",
+      {
+        "case": "r51",
+        "span": [
+          0,
+          8
+        ],
+        "accepted": false,
+        "device": "bench-east"
+      }
+    ],
+    [
+      25,
+      "normal",
+      "sector",
+      {
+        "box": "s",
+        "boot": 7,
+        "slot": 11,
+        "group": "i31",
+        "position": 0,
+        "length": 2,
+        "data": "BAU=",
+        "digest": "entry-11"
+      }
+    ],
+    [
+      26,
+      "normal",
+      "sector",
+      {
+        "box": "s",
+        "boot": 7,
+        "slot": 12,
+        "group": "i32",
+        "position": 0,
+        "length": 2,
+        "data": "Bgc=",
+        "digest": "entry-12"
+      }
+    ],
+    [
+      27,
+      "normal",
+      "sector",
+      {
+        "box": "s",
+        "boot": 7,
+        "slot": 13,
+        "group": "i33",
+        "position": 0,
+        "length": 2,
+        "data": "CAk=",
+        "digest": "entry-13"
+      }
+    ]
+  ]
+}
