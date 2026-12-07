@@ -3,40 +3,13 @@ import { createSocket } from 'node:dgram';
 import { readFile } from 'node:fs/promises';
 import { once } from 'node:events';
 import { pathToFileURL } from 'node:url';
+import { encode as encodeFrame, decoder } from '../lib/codec.mjs';
+
+export const frame = encodeFrame;
+export const consume = decoder;
 
 const host = '127.0.0.1';
 const limit = 16384;
-
-export function frame(message, mode) {
-  const body = Buffer.from(JSON.stringify(message), 'utf8');
-  if (body.length > limit) throw new RangeError('设备报文超长');
-  if (mode === 'udp') return body;
-  if (mode === 'line') return Buffer.concat([body, Buffer.from('\n')]);
-  const length = Buffer.alloc(2);
-  length.writeUInt16BE(body.length);
-  return Buffer.concat([length, body]);
-}
-
-export function consume(mode, handle) {
-  if (mode === 'udp') return (packet) => handle(JSON.parse(packet));
-  let pending = Buffer.alloc(0);
-  return (block) => {
-    pending = Buffer.concat([pending, block]);
-    while (pending.length) {
-      const offset = mode === 'binary' ? 2 : 0;
-      if (pending.length < offset) return;
-      const end = offset ? offset + pending.readUInt16BE() : pending.indexOf(10);
-      if (end > limit + offset || (end < 0 && pending.length > limit)) {
-        throw new RangeError('设备报文超长');
-      }
-      const next = end + (offset ? 0 : 1);
-      if (end < 0 || pending.length < next) return;
-      const line = pending.subarray(offset, end);
-      pending = pending.subarray(next);
-      if (line.length) handle(JSON.parse(line));
-    }
-  };
-}
 
 async function bind(mode, handler) {
   if (mode === 'udp') {
